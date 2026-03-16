@@ -1,0 +1,32 @@
+<!DOCTYPE HTML>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Karate Timeline</title>
+    <style>
+      body, html { font-family: arial, sans-serif; font-size: 11pt; }
+      #visualization { box-sizing: border-box; width: 100%; height: 300px; }
+      .vis-item.failed { background-color: #F2928C; }
+      .page-heading { padding: 0.5em; margin-bottom: 0.5em; background-color: lightcyan; border: 1px solid gray; }
+    </style>
+    <script src="res/vis.min.js"></script>
+    <link href="res/vis.min.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <div class="page-heading">
+      <a href="karate-summary.html">Summary</a>
+    </div>     
+    <div id="visualization"></div>
+    <script>
+var groups = [{"content":"pool-2-thread-1","id":1},{"content":"pool-2-thread-2","id":2},{"content":"pool-2-thread-3","id":3},{"content":"pool-2-thread-4","id":4},{"content":"pool-2-thread-5","id":5}];
+var items = [{"id":1,"group":1,"content":"examples\/users\/AuthenticateCheck[1:3]","start":1773634125844,"end":1773634127363,"title":"examples\/users\/AuthenticateCheck[1:3] 21:08:45.844-21:08:47.363 Debug login flow"},{"id":2,"group":2,"content":"examples\/users\/AuthenticateCheck[2:28]","start":1773634125844,"end":1773634126479,"title":"examples\/users\/AuthenticateCheck[2:28] 21:08:45.844-21:08:46.479 Troubleshoot path expressions"},{"id":3,"group":3,"content":"examples\/users\/AuthenticateCheck[3:42]","start":1773634125844,"end":1773634126384,"title":"examples\/users\/AuthenticateCheck[3:42] 21:08:45.844-21:08:46.384 Understanding Karate match expression"},{"id":4,"group":4,"content":"examples\/users\/DataDrivenTests[1.1:13]","start":1773634125844,"end":1773634127215,"title":"examples\/users\/DataDrivenTests[1.1:13] 21:08:45.844-21:08:47.215 To verify the user emails"},{"id":5,"group":5,"content":"examples\/users\/DataDrivenTests[1.2:14]","start":1773634125844,"end":1773634127215,"title":"examples\/users\/DataDrivenTests[1.2:14] 21:08:45.844-21:08:47.215 To verify the user emails"},{"id":6,"group":3,"content":"examples\/users\/DebugTests[1:3]","start":1773634126397,"end":1773634127249,"title":"examples\/users\/DebugTests[1:3] 21:08:46.397-21:08:47.249 Analyze HTTP traffic"},{"id":7,"group":2,"content":"examples\/users\/Header[1:11]","start":1773634126487,"end":1773634127328,"title":"examples\/users\/Header[1:11] 21:08:46.487-21:08:47.328 Validate all headers"},{"id":8,"group":5,"content":"examples\/users\/postReq[1:3]","start":1773634127224,"end":1773634127609,"title":"examples\/users\/postReq[1:3] 21:08:47.224-21:08:47.609 create a post"},{"id":9,"group":4,"content":"examples\/users\/ReusablePostReq[1:8]","start":1773634127222,"end":1773634127985,"title":"examples\/users\/ReusablePostReq[1:8] 21:08:47.222-21:08:47.985 verify created post"},{"id":10,"group":3,"content":"examples\/users\/users[1:8]","start":1773634127255,"end":1773634128495,"title":"examples\/users\/users[1:8] 21:08:47.255-21:08:48.495 get all users and then get the first user by id"},{"id":11,"group":2,"content":"examples\/users\/users[2:19]","start":1773634127334,"end":1773634127740,"title":"examples\/users\/users[2:19] 21:08:47.334-21:08:47.740 create a user and then get it by id"},{"id":12,"group":1,"content":"examples\/users\/users[3.1:58]","start":1773634127371,"end":1773634128465,"title":"examples\/users\/users[3.1:58] 21:08:47.371-21:08:48.465 To verify the user emails"},{"id":13,"group":5,"content":"examples\/users\/users[3.2:59]","start":1773634127615,"end":1773634127742,"title":"examples\/users\/users[3.2:59] 21:08:47.615-21:08:47.742 To verify the user emails"}];
+</script>
+    <script>
+      var container = document.getElementById('visualization');
+      var timeline = new vis.Timeline(container);
+      timeline.setOptions({groupOrder: 'content'});
+      timeline.setGroups(new vis.DataSet(groups));
+      timeline.setItems(new vis.DataSet(items));
+    </script>
+  </body>
+</html>
